@@ -1,0 +1,445 @@
+1-a, 6-a,10-a - https://wokwi.com/projects/446794062688520193
+1-b,5-b,10-b - https://wokwi.com/projects/446794177099715585
+2-a, 9-a - https://wokwi.com/projects/446794872950591489
+2-b, 9-b - https://wokwi.com/projects/446795104643984385
+3-b - https://wokwi.com/projects/446849173242885121
+4-b part 2 - https://wokwi.com/projects/446851772890906625
+8 - https://wokwi.com/projects/444673746324847617
+7 - https://wokwi.com/projects/444673169451588609
+3-a, 4-a - https://wokwi.com/projects/446853596291578881
+6b - https://wokwi.com/projects/444674449555718145
+
+
+// Exp 1.1 - Blink onboard LED in UNO
+
+void setup()
+{
+  pinMode(13, OUTPUT);
+// initialize digital pin 13 as an output.
+}
+void loop()
+{
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+} 
+
+//Exp 1.2 - Blink the user LED in Uno using the port D8
+
+void setup()
+{
+  pinMode(8, OUTPUT);
+}
+void loop()
+{
+  digitalWrite(8,HIGH);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(8,LOW);
+  delay(1000); // Wait for 1000 millisecond(s)
+}
+
+//Exp 1.3 - Blink two user LED in UNO using port D8, D9
+
+void setup() {
+  pinMode(8, OUTPUT);
+  pinMode(9, OUTPUT);
+}
+void loop() {
+  digitalWrite(8, HIGH);
+  digitalWrite(9, LOW);
+  delay(1000);
+  digitalWrite(8, LOW);
+  digitalWrite(9, HIGH);
+  delay(1000);
+}
+
+//Exp 2.1 - To interface a temperature sensor (e.g., LM35) with Arduino
+
+const int sensorPin = A0;
+void setup() {
+  Serial.begin(9600);
+  Serial.println("Temperature Sensor Interface Starting...");
+}
+void loop() {
+  int sensorValue = analogRead(sensorPin);
+  float voltage = sensorValue * (5.0 / 1023.0);
+  float temperature = voltage * 100.0;
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+  delay(1000);
+}
+
+//Exp 2.2 - Interfacing LM35 Temperature Sensor and Buzzer with Arduino to Implement a Threshold-based Alert System
+
+const int tempSensorPin = A0;
+const int buzzerPin = 9;
+const float thresholdTemp = 40.0;
+void setup() {
+  pinMode(tempSensorPin, INPUT);
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int analogValue = analogRead(tempSensorPin);
+  float voltage = (analogValue / 1023.0) * 5.0;
+  float temperature = voltage * 100.0;
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+  if (temperature > thresholdTemp) {
+    digitalWrite(buzzerPin, HIGH);
+  } else {
+    digitalWrite(buzzerPin, LOW);
+  }
+  delay(1000);
+}
+
+//Exp 2.3 - Interfacing Stepper Motor / Servo Motor with Arduino
+
+void setup() {
+  pinMode (8, OUTPUT);
+  pinMode (9, OUTPUT);
+  pinMode (10, OUTPUT);
+  pinMode (11, OUTPUT);
+}
+void loop() {
+  digitalWrite(8, HIGH);
+  delay(5);
+  digitalWrite(8, LOW);
+  delay(5);
+  digitalWrite(9, HIGH);
+  delay(5);
+  digitalWrite(9, LOW);
+  delay(5);
+  digitalWrite(10, HIGH);
+  delay(5);
+  digitalWrite(10, LOW);
+  delay(5);
+  digitalWrite(11, HIGH);
+  delay(5);
+  digitalWrite(11, LOW);
+  delay(5);
+}
+
+//Exp 3.1 - Blink an LED using wokwi simulation
+
+import machine
+import utime
+LED_PIN = machine.Pin(17, machine.Pin.OUT)
+while True:
+    LED_PIN.value(1) # Turn LED ON
+    utime.sleep(1) # Wait for 1 second
+    LED_PIN.value(0) # Turn LED OFF
+    utime.sleep(1) # Wait for 1 second
+
+//Exp 3.2 - Blink Two LEDs Alternately Using Wokwi
+
+import machine
+import utime
+LED1 = machine.Pin(17, machine.Pin.OUT)
+LED2 = machine.Pin(18, machine.Pin.OUT)
+while True:
+	LED1.value(1)
+	LED2.value(0)
+	utime.sleep(1)
+	LED1.value(0)
+	LED2.value(1)
+	utime.sleep(1)
+
+//Exp 3.3 - Control an LED using a push button on the Wokwi simulator using a Raspberry Pi Pico
+
+from machine import Pin
+import time
+
+# Define LED and Button pins
+led = Pin(15, Pin.OUT)             # LED on GPIO15
+button = Pin(14, Pin.IN, Pin.PULL_UP)  # Button on GPIO14, internal pull-up
+
+while True:
+    if button.value() == 0:        # Button pressed (active LOW)
+        led.value(1)               # Turn LED ON
+    else:
+        led.value(0)               # Turn LED OFF
+    time.sleep(0.1)                # Debounce delay
+
+
+//Exp 4.1 - Blink an LED Using Wokwi Simulation
+
+import machine
+import utime
+LED_PIN = machine.Pin(17, machine.Pin.OUT)
+while True:
+	LED_PIN.value(1) # Turn LED ON
+	utime.sleep(1) # Wait for 1 second
+	LED_PIN.value(0) # Turn LED OFF
+	utime.sleep(1) # Wait for 1 second
+
+// Exp 4.2 - Interface an Ultrasonic Sensor (HC-SR04) to Measure Distance
+
+import machine
+import utime
+trigger = machine.Pin(2, machine.Pin.OUT)
+echo = machine.Pin(3, machine.Pin.IN)
+def get_distance():
+	trigger.value(1)
+	utime.sleep_us(10)
+	trigger.value(0)
+	while echo.value() == 0:
+		signaloff = utime.ticks_us()
+	while echo.value() == 1:
+		signalon = utime.ticks_us()
+	timepassed = signalon - signaloff
+	distance = (timepassed * 0.0343) / 2
+	return distance
+while True:
+	print("Distance:", get_distance(), "cm")
+	utime.sleep(1)
+
+// Exp 4.3 - Control a Servo Motor Using Raspberry Pi Pico
+
+import machine
+import utime
+
+servo = machine.PWM(machine.Pin(15))
+servo.freq(50)  
+
+def set_angle(angle):
+    
+    min_duty = 1638   
+    max_duty = 8192   
+    duty = int(min_duty + (angle / 180) * (max_duty - min_duty))
+    servo.duty_u16(duty)
+    utime.sleep(1)
+
+while True:
+    set_angle(0)
+    utime.sleep(1)
+    set_angle(90)
+    utime.sleep(1)
+    set_angle(180)
+    utime.sleep(1)
+
+
+// Exp 4.4 - Read Temperature and Humidity Using DHT11 / DHT22 Sensor
+
+import machine
+import dht
+import utime
+dht_sensor = dht.DHT22(machine.Pin(16)) //DHT11 
+while True:
+	dht_sensor.measure()
+	temp = dht_sensor.temperature()
+	humidity = dht_sensor.humidity()
+	print("Temperature:", temp, "C")
+	print("Humidity:", humidity, "%")
+	utime.sleep(2)
+
+// Exp 6 - LOG DATA USING RASPBERRY PI AND UPLOAD TO THE CLOUD PLATFORM
+
+#include <WiFi.h>
+#include "DHTesp.h"
+#include "ThingSpeak.h"
+
+const int DHT_PIN = 15;
+const char* WIFI_NAME = "Wokwi-GUEST";
+const char* WIFI_PASSWORD = "";
+const int myChannelNumber =3093303 ;
+const char* myApiKey = "Your_Api_key"; //Replace with your channel's "Write API Key" from thingspeak
+const char* server = "api.thingspeak.com";
+
+DHTesp dhtSensor;
+WiFiClient client;
+
+void setup() {
+  Serial.begin(115200);
+  dhtSensor.setup(DHT_PIN, DHTesp::DHT22);
+  WiFi.begin(WIFI_NAME, WIFI_PASSWORD);
+  while (WiFi.status() != WL_CONNECTED){
+    delay(1000);
+    Serial.println("Wifi not connected");
+  }
+  Serial.println("Wifi connected !");
+  Serial.println("Local IP: " + String(WiFi.localIP()));
+  WiFi.mode(WIFI_STA);
+  ThingSpeak.begin(client);
+}
+
+void loop() {
+  TempAndHumidity  data = dhtSensor.getTempAndHumidity();
+  ThingSpeak.setField(1,data.temperature);
+  ThingSpeak.setField(2,data.humidity);
+  
+  int x = ThingSpeak.writeFields(myChannelNumber,myApiKey);
+  
+  Serial.println("Temp: " + String(data.temperature, 2) + "°C");
+  Serial.println("Humidity: " + String(data.humidity, 1) + "%");
+  
+  if(x == 200){
+    Serial.println("Data pushed successfull");
+  }else{
+    Serial.println("Push error" + String(x));
+  }
+  Serial.println("---");
+
+  delay(10000);
+}
+
+// Exp 8 - Smart Vehicle sensor using Ultrasonic sensor and LED
+
+#define TRIG_PIN 9
+#define ECHO_PIN 10
+#define LED_PIN 6
+void setup() {
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  long duration;
+  int distance;
+  // Send 10us pulse to trigger pin
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  // Read echo pin and calculate distance
+  duration = pulseIn(ECHO_PIN, HIGH);
+  distance = duration * 0.034 / 2; // Convert to cm
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+  // If object is closer than 10 cm, turn on LED
+  if (distance > 0 && distance < 10) {
+    digitalWrite(LED_PIN, HIGH);
+  } else {
+    digitalWrite(LED_PIN, LOW);
+  }
+  delay(500); // Wait before next measurement
+}
+
+// Exp 9 - 
+
+#include <Wire.h>
+#include <WiFi.h>
+#include <DHT.h>
+#include <PubSubClient.h>
+#include <Arduino.h>
+#define DHT_PIN 12
+// Define PULSE_PIN
+#define PULSE_PIN 35
+#define MQTT_SERVER "broker.emqx.io"
+#define MQTT_PORT 1883
+const char *ssid = "Wokwi-GUEST";
+const char *password = "";
+#define MQTT_TOPIC_HR "/heartRate"
+#define MQTT_TOPIC_TEMP "/tempValue"
+#define MQTT_TOPIC_HUM "/humValue"
+WiFiClient espClient;
+PubSubClient client(espClient);
+DHT dht(DHT_PIN, DHT22);
+void setup() {
+  Wire.begin(23, 22);
+  Serial.begin(115200);
+  Serial.println("Hello, ESP32!");
+  connectToWiFi();
+  client.setServer(MQTT_SERVER, MQTT_PORT);
+  dht.begin();
+}
+void loop() {
+  if (!client.connected()) {
+    reconnect();
+  }
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+  // Read pulseValue from PULSE_PIN
+  int16_t pulseValue = analogRead(PULSE_PIN);
+  // Convert pulseValue to voltage
+  float voltage = pulseValue * (5 / 4095.0);
+  // calculate heartRate from volatge
+  int heartRate = (voltage / 3.3) * 675;
+  // Print HeartRate
+  Serial.print("Heart Rate");
+  Serial.print(heartRate);
+  Serial.print(" Temp: ");
+  Serial.print(temperature);
+  Serial.print(" Humidity: ");
+  Serial.println(humidity);
+  delay(10000);
+  client.publish(MQTT_TOPIC_HR, String(heartRate).c_str());
+  client.publish(MQTT_TOPIC_TEMP, String(temperature).c_str());
+  client.publish(MQTT_TOPIC_HUM, String(humidity).c_str());
+  Serial.print("Sent mtqq data");
+  delay(10);
+}
+void connectToWiFi() {
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Connecting to WiFi...");
+  }
+  Serial.println("Connected to WiFi");
+}
+void reconnect() {
+  while (!client.connected()) {
+    if (client.connect("esp32_neopixel_controller")) {
+      Serial.println("Connected to MQTT");
+      // subscribeToCommands();
+    } else {
+      Serial.print("Failed, rc=");
+      Serial.print(client.state());
+      Serial.println(" Retrying in 5 seconds...");
+      delay(5000);
+    }
+  }
+}
+
+// Exp 10 - Gas Sensot, Temp sensor, LED and buzzer for Temperature, Humidity and Gas level alerts
+
+#include <DHT.h>
+#define DHTPIN 2
+#define DHTTYPE DHT22
+DHT dht(DHTPIN, DHTTYPE);
+
+#define GAS_SENSOR A0
+#define BUZZER 5
+#define LED 6
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+  pinMode(GAS_SENSOR, INPUT);
+  pinMode(BUZZER, OUTPUT);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+  
+  if (isnan(temperature) || isnan(humidity)) {
+    Serial.println("Failed to read from DHT sensor!");
+    delay(2000);
+    return;
+  }
+
+  int gasValue = analogRead(GAS_SENSOR);
+
+  Serial.print("Temp: "); Serial.print(temperature); Serial.print("°C ");
+  Serial.print("Humidity: "); Serial.print(humidity); Serial.print("% ");
+  Serial.print("Gas: "); Serial.println(gasValue);
+
+  if (temperature > 40 || gasValue > 300) {
+    digitalWrite(BUZZER, HIGH);
+    digitalWrite(LED, HIGH);
+    Serial.println("⚠ ALERT! Unsafe conditions detected!");
+  } else {
+    digitalWrite(BUZZER, LOW);
+    digitalWrite(LED, LOW);
+  }
+
+  delay(2000);
+}
